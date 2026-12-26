@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corvane Nocturne</title>
+<meta name="description" content="Corvane Nocturne, an imaginary coachbuilt V8 coupé. Walk around it in 3D, start the engine and choose the paint.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+}}</script>
+</head>
+<body>
+<p id="word" aria-hidden="true">Nocturne</p>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="logo" href="#top" aria-label="Corvane, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 8.5A13 13 0 1 0 27 23.5M22 12A7.2 7.2 0 1 0 22 20"/></svg>Corvane</a>
+  <nav><a href="#car">The car</a><a href="#build">Configure</a><a href="#atelier">Atelier</a><a href="#calendar">Calendar</a></nav>
+  <a class="btn small" href="#enquire">Enquire</a>
+</header>
+
+<main>
+  <section class="stop" id="top" data-key="hero">
+    <h1>Nocturne</h1>
+    <div class="foot">
+      <p>A two-seat coupé with a V8 behind your shoulders, a gear lever in your hand and no screens at all.</p>
+      <div class="row"><a class="btn" href="#build">Configure yours</a><a class="link" href="#car">Walk around it</a></div>
+    </div>
+  </section>
+
+  <section class="stop" id="car" data-key="nose"><div class="text">
+    <h2>Drawn after dark</h2>
+    <p>We shaped the Nocturne under a single row of lamps. Every surface was judged by how a line of light runs along it, from the wing to the tail, without a break.</p>
+  </div></section>
+  <section class="stop right" data-key="wheel"><div class="text">
+    <h2>Twelve blades, one nut</h2>
+    <p>Each wheel is milled from a solid billet and dished toward the hub. The blades pull hot air off the brakes, and a single centre lock holds the lot.</p>
+  </div></section>
+  <section class="stop wide" data-key="flank"><div class="text">
+    <h2>Low, long and quiet about it</h2>
+    <p>The waist pulls in behind the front wheel and swells over the rear. The only opening on the side feeds the engine.</p>
+  </div></section>
+  <section class="stop right" data-key="deck"><div class="text">
+    <h2>The engine gets the window seat</h2>
+    <p>A flat-plane V8 sits ahead of the rear axle under curved glass. Louvres in the deck let the heat out, so on a cold night you can see it breathe.</p>
+  </div></section>
+  <section class="stop" data-key="tail"><div class="text">
+    <h2>What most people will see</h2>
+    <p>One unbroken line of light, a band of nickel mesh and two pipes in the middle. We left everything else off.</p>
+  </div></section>
+
+  <section class="stop" id="ignition" data-key="start"><div class="text">
+    <h2>Wake it up</h2>
+    <p>Sound on, if the neighbours allow it.</p>
+    <div class="row"><button class="btn" id="ignite" type="button" aria-pressed="false">Start the engine</button><button class="btn line" id="rev" type="button" hidden>Hold to rev</button></div>
+    <div id="tach" aria-hidden="true"><b id="rpm">0</b><span>rpm</span><div><i id="needle"></i></div></div>
+  </div></section>
+
+  <section class="stop" id="build" data-key="build">
+    <div class="panel">
+      <h2>Make it yours</h2>
+      <fieldset><legend>Paint <b id="paintName"></b></legend><div id="paints" class="chips"></div></fieldset>
+      <fieldset><legend>Wheels <b id="rimName"></b></legend><div id="rims" class="chips"></div></fieldset>
+      <a class="btn" href="#enquire">Ask about this one</a>
+    </div>
+    <div id="turn" tabindex="0" role="slider" aria-label="Turn the car" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><span>Drag to turn the car</span></div>
+  </section>
+
+  <div class="solid">
+    <section id="numbers" class="band">
+      <h2>The numbers, briefly</h2>
+      <figure><canvas id="profile" width="2400" height="840" role="img" aria-label="Side view of the Nocturne with its length, wheelbase and height"></canvas></figure>
+      <dl id="figures"></dl>
+    </section>
+
+    <section id="atelier" class="band">
+      <div class="head"><div><h2>From the atelier</h2><p>Made by the same hands, on the evenings between cars.</p></div>
+        <div class="arrows"><button id="prev" type="button" aria-label="Previous piece">←</button><button id="next" type="button" aria-label="Next piece">→</button></div></div>
+      <div id="pieces" tabindex="0" role="group" aria-label="Atelier pieces"></div>
+    </section>
+
+    <section id="motto"><blockquote>Built for the road home, taken the long way.</blockquote></section>
+
+    <section id="calendar" class="band">
+      <h2>See it in person</h2>
+      <ul id="events"></ul>
+    </section>
+
+    <section id="enquire" class="band">
+      <div><h2>Forty will be built</h2><p>Tell us which one is yours. We answer every letter by hand, usually within the week.</p>
+        <p id="chosen"></p></div>
+      <form id="form">
+        <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+        <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="note">Anything we should know</label><textarea id="note" name="note" rows="3"></textarea>
+        <button class="btn" type="submit">Send enquiry</button><p id="sent" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="band">
+      <ul><li><a href="#car">The car</a></li><li><a href="#ignition">Engine</a></li><li><a href="#build">Configure</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#atelier">Atelier</a></li><li><a href="#calendar">Calendar</a></li></ul>
+      <p class="giant" aria-hidden="true">Corvane</p>
+      <p class="note">Corvane is an imaginary brand. The car, figures, prices and dates are samples, and nothing here can be ordered.</p>
+    </footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
+<script type="module">
+  // If the 3D code can't load, the page still reads as a normal site.
+  import('./app.js').catch(e => { console.error(e); document.body.classList.add('flat'); });
+</script>
+</body>
+</html>
